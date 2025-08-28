@@ -6,6 +6,44 @@
     --foreground-rgb: 0, 0, 0;
     --background-start-rgb: 214, 219, 220;
     --background-end-rgb: 255, 255, 255;
+
+    /* High-level color tokens (hex) for components that use var(--xxx) */
+    --background: #f6f7fa;
+    --foreground: #124469;
+    --card: #ffffff;
+    --card-foreground: #124469;
+    --popover: #ffffff;
+    --popover-foreground: #124469;
+    --primary: #22a075;
+    --primary-foreground: #ffffff;
+    --secondary: #f9fafb;
+    --secondary-foreground: #647b91;
+    --muted: #f9fafb;
+    --muted-foreground: #8094a8;
+    --accent: #42b6ff;
+    --accent-foreground: #003b60;
+    --destructive: #f20000;
+    --destructive-foreground: #f64d4d;
+    --border: #eaedf1;
+    --input: #dbe1e6;
+    --ring: #8094a8;
+
+    /* Chart palette used across components */
+    --chart-1: #42b6ff; /* blue */
+    --chart-2: #22a075; /* green */
+    --chart-3: #7bccff; /* lighter blue */
+    --chart-4: #3dbd92; /* lighter green */
+    --chart-5: #124469; /* chathams blue */
+
+    --radius: 0.4rem;
+    --sidebar: #ffffff;
+    --sidebar-foreground: #124469;
+    --sidebar-primary: #22a075;
+    --sidebar-primary-foreground: #ffffff;
+    --sidebar-accent: #f9fafb;
+    --sidebar-accent-foreground: #124469;
+    --sidebar-border: #eaedf1;
+    --sidebar-ring: #8094a8;
 }
 
 @font-face {
@@ -19,9 +57,36 @@
 
 @media (prefers-color-scheme: dark) {
     :root {
-        --foreground-rgb: 255, 255, 255;
-        --background-start-rgb: 0, 0, 0;
-        --background-end-rgb: 0, 0, 0;
+    --foreground-rgb: 255, 255, 255;
+    --background-start-rgb: 0, 0, 0;
+    --background-end-rgb: 0, 0, 0;
+
+    /* dark-mode overrides — keep readable contrasts */
+    --background: #0b1220;
+    --foreground: #e6f0fb;
+    --card: #071029;
+    --card-foreground: #e6f0fb;
+    --popover: #071029;
+    --popover-foreground: #e6f0fb;
+    --primary: #22a075;
+    --primary-foreground: #ffffff;
+    --secondary: #071029;
+    --secondary-foreground: #9fb7d0;
+    --muted: #071029;
+    --muted-foreground: #8094a8;
+    --accent: #42b6ff;
+    --accent-foreground: #003b60;
+    --destructive: #ff6b6b;
+    --destructive-foreground: #ff9b9b;
+    --border: #0f2330;
+    --input: #0f2330;
+    --ring: #1f4b6b;
+
+    --chart-1: #4ea8ff;
+    --chart-2: #16a085;
+    --chart-3: #7fd8ff;
+    --chart-4: #2fb48e;
+    --chart-5: #cfe8ff;
     }
 }
 

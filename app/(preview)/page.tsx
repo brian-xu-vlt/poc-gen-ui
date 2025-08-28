@@ -20,7 +20,11 @@ export default function Home() {
 
   const suggestedActions = [
     { title: "View all", label: "my cameras", action: "View all my cameras" },
-    { title: "Show me", label: "my smart home hub", action: "Show me my smart home hub" },
+    {
+      title: "Show me",
+      label: "my smart home hub",
+      action: "Show me my smart home hub",
+    },
     {
       title: "How much",
       label: "electricity have I used this month?",
@@ -93,7 +97,7 @@ export default function Home() {
                       />,
                     ]);
                     const response: ReactNode = await sendMessage(
-                      action.action,
+                      action.action
                     );
                     setMessages((messages) => [...messages, response]);
                   }}

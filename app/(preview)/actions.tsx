@@ -12,6 +12,7 @@ import { z } from "zod";
 import { CameraView } from "@/components/camera-view";
 import { HubView } from "@/components/hub-view";
 import { UsageView } from "@/components/usage-view";
+import PatientCountView from "@/components/patient-count-view";
 
 export interface Hub {
   climate: Record<"low" | "high", number>;
@@ -224,6 +225,41 @@ const sendMessage = async (message: string) => {
           return (
             <Message role="assistant" content={<UsageView type={type} />} />
           );
+        },
+      },
+      viewPatientCount: {
+        description: "view patient count over time",
+        parameters: z.object({}),
+        generate: async function* ({}) {
+          const toolCallId = generateId();
+
+          messages.done([
+            ...(messages.get() as CoreMessage[]),
+            {
+              role: "assistant",
+              content: [
+                {
+                  type: "tool-call",
+                  toolCallId,
+                  toolName: "viewPatientCount",
+                  args: {},
+                },
+              ],
+            },
+            {
+              role: "tool",
+              content: [
+                {
+                  type: "tool-result",
+                  toolName: "viewPatientCount",
+                  toolCallId,
+                  result: `The current patient counts are displayed on the screen`,
+                },
+              ],
+            },
+          ]);
+
+          return <Message role="assistant" content={<PatientCountView />} />;
         },
       },
     },

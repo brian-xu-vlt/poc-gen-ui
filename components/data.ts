@@ -39,3 +39,17 @@ function generateUsages(startDay: number, days: number): Usages {
 }
 
 export const USAGES: Usages = generateUsages(23, 14);
+
+export type PatientCount = { day: string; count: number };
+
+export const PATIENT_COUNTS: PatientCount[] = (() => {
+  // generate a deterministic-ish sequence for demo purposes
+  const start = 1;
+  const days = 14;
+  return Array.from({ length: days }, (_, i) => {
+    const day = String(start + i);
+    const base = 20 + Math.round(Math.sin(i / 2) * 8);
+    const variance = Math.round(Math.random() * 6 - 3);
+    return { day, count: Math.max(0, base + variance) };
+  });
+})();
